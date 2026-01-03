@@ -1,0 +1,2060 @@
+// converted by version  [v3.0.4]
+// on Tue Dec 30 22:55:33 ICT 2025
+
+.package com/hotel {
+	.aid 0x11:0x22:0x33:0x44:0x55;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+		0xA0:0x0:0x0:0x0:0x62:0x2:0x1 1.5;		//javacardx/crypto
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.5;		//javacard/security
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.5;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x62:0x2:0x9 1.0;		//javacardx/apdu
+	}
+
+	.applet {
+		0x11:0x22:0x33:0x44:0x55:0x0 LeHotel;
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef 1.1 AES/aesCipher;
+		// 1
+		instanceFieldRef byte[] HotelModel/imgAvatar;
+		// 2
+		instanceFieldRef byte[] HotelModel/infoHotelModel;
+		// 3
+		instanceFieldRef short HotelModel/len_avatar;
+		// 4
+		instanceFieldRef short HotelModel/len_hotelModel;
+		// 5
+		instanceFieldRef byte[] LeHotel/avatarBuffer;
+		// 6
+		instanceFieldRef short LeHotel/avatarLength;
+		// 7
+		instanceFieldRef byte[] LeHotel/pin;
+		// 8
+		instanceFieldRef byte[] LeHotel/cardHotelInfo;
+		// 9
+		instanceFieldRef byte[] LeHotel/pinTemp;
+		// 10
+		instanceFieldRef short LeHotel/cardHotelInfoLength;
+		// 11
+		instanceFieldRef byte LeHotel/tryRemaining;
+		// 12
+		instanceFieldRef boolean LeHotel/isValidated;
+		// 13
+		instanceFieldRef boolean LeHotel/isRSAKeyGenerated;
+		// 14
+		instanceFieldRef 2.20 LeHotel/aesKey;
+		// 15
+		instanceFieldRef 2.20 LeHotel/pinDerivedKey;
+		// 16
+		instanceFieldRef 2.11 LeHotel/md5;
+		// 17
+		instanceFieldRef AES LeHotel/aesHelper;
+		// 18
+		instanceFieldRef 2.15 LeHotel/rsaSignature;
+		// 19
+		instanceFieldRef 2.14 LeHotel/random;
+		// 20
+		instanceFieldRef 2.15 LeHotel/signature;
+		// 21
+		instanceFieldRef byte[] LeHotel/signatureBuffer;
+		// 22
+		instanceFieldRef byte[] LeHotel/encryptedAESKey;
+		// 23
+		instanceFieldRef short LeHotel/encryptedAESKeyLength;
+		// 24
+		instanceFieldRef 2.8 LeHotel/privateKey;
+		// 25
+		instanceFieldRef 2.9 LeHotel/publicKey;
+		// 26
+		instanceFieldRef byte[] PIN/pinCard;
+		// 27
+		instanceFieldRef short PIN/len_pinCard;
+		// 28
+		instanceFieldRef byte[] RSA/privateKeyCard;
+		// 29
+		instanceFieldRef short RSA/len_privateKeyCard;
+		// 30
+		staticMethodRef 0.0.0()V;		// java/lang/Object.<init>()V
+		// 31
+		.classRef RSA;
+		// 32
+		staticMethodRef 2.13.0(BSZ)Ljavacard/security/Key;;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+			.descriptor	Ljavacard/security/Key;	2.0;
+
+		// 33
+		.classRef 2.20;		// javacard/security/AESKey
+		// 34
+		staticMethodRef RSA/<init>()V;
+		// 35
+		staticFieldRef RSA LeHotel/rsaHelper;
+		// 36
+		staticMethodRef 2.11.0(BZ)Ljavacard/security/MessageDigest;;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+			.descriptor	Ljavacard/security/MessageDigest;	2.11;
+
+		// 37
+		.classRef HotelModel;
+		// 38
+		.classRef AES;
+		// 39
+		staticMethodRef AES/<init>()V;
+		// 40
+		staticMethodRef HotelModel/<init>()V;
+		// 41
+		staticMethodRef 2.15.0(BZ)Ljavacard/security/Signature;;		// javacard/security/Signature.getInstance(BZ)Ljavacard/security/Signature;
+			.descriptor	Ljavacard/security/Signature;	2.15;
+
+		// 42
+		staticFieldRef HotelModel LeHotel/hotelModel;
+		// 43
+		staticMethodRef 2.14.0(B)Ljavacard/security/RandomData;;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+			.descriptor	Ljavacard/security/RandomData;	2.14;
+
+		// 44
+		staticFieldRef boolean LeHotel/checkCreatePINFirst;
+		// 45
+		.classRef PIN;
+		// 46
+		staticMethodRef 3.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+		// 47
+		staticMethodRef PIN/<init>()V;
+		// 48
+		staticFieldRef byte[] LeHotel/keyData;
+		// 49
+		staticFieldRef PIN LeHotel/pinCard;
+		// 50
+		staticFieldRef byte[] LeHotel/privateKeyBytes;
+		// 51
+		.classRef LeHotel;
+		// 52
+		staticMethodRef LeHotel/<init>()V;
+		// 53
+		virtualMethodRef 3.3.2([BSB)V;		// register([BSB)V
+		// 54
+		virtualMethodRef 3.3.3()Z;		// selectingApplet()Z
+		// 55
+		virtualMethodRef 3.10.1()[B;		// getBuffer()[B
+		// 56
+		virtualMethodRef 3.10.6()S;		// setIncomingAndReceive()S
+		// 57
+		staticMethodRef LeHotel/createCardHotelInfo(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 58
+		staticMethodRef LeHotel/getCardHotelInfo(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 59
+		staticMethodRef LeHotel/verify(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 60
+		staticMethodRef LeHotel/updatePINAndReencrypt(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 61
+		staticMethodRef LeHotel/createSignature(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 62
+		staticMethodRef LeHotel/updateAvatar(Ljavacard/framework/APDU;[BS)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 63
+		staticMethodRef LeHotel/getAvatar(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 64
+		staticMethodRef LeHotel/createPIN(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 65
+		staticMethodRef LeHotel/getPublicKey(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 66
+		staticMethodRef LeHotel/getTryRemaining(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 67
+		staticMethodRef LeHotel/resetTryRemaining(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 68
+		staticMethodRef LeHotel/resetPINAndReencrypt(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+		// 69
+		staticMethodRef 3.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 70
+		.classRef 0.2;		// java/lang/Exception
+		// 71
+		virtualMethodRef 3.10.8(SS)V;		// setOutgoingAndSend(SS)V
+		// 72
+		staticMethodRef 3.16.1([BS[BSS)S;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+		// 73
+		virtualMethodRef PIN/getPinCard()[B;
+		// 74
+		virtualMethodRef AES/decryptAes([BLjavacard/security/AESKey;)[B;
+			.descriptor	Ljavacard/security/AESKey;	2.20;
+
+		// 75
+		staticMethodRef 3.16.0([BS[BSS)B;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+		// 76
+		staticMethodRef 3.8.1()V;		// javacard/framework/JCSystem.beginTransaction()V
+		// 77
+		virtualMethodRef AES/encryptAes([BLjavacard/security/AESKey;)[B;
+			.descriptor	Ljavacard/security/AESKey;	2.20;
+
+		// 78
+		virtualMethodRef PIN/setPinCard([B)V;
+		// 79
+		virtualMethodRef PIN/setLenPinCard(S)V;
+		// 80
+		staticMethodRef LeHotel/deriveKeyFromPIN([BLjavacard/security/AESKey;)V;
+			.descriptor	Ljavacard/security/AESKey;	2.20;
+
+		// 81
+		staticMethodRef 3.8.2()V;		// javacard/framework/JCSystem.commitTransaction()V
+		// 82
+		staticMethodRef 3.8.0()V;		// javacard/framework/JCSystem.abortTransaction()V
+		// 83
+		staticMethodRef LeHotel/getDecryptedAESKey([B)V;
+		// 84
+		virtualMethodRef 2.11.4()V;		// reset()V
+		// 85
+		virtualMethodRef 2.11.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 86
+		virtualMethodRef 2.14.1([BSS)V;		// generateData([BSS)V
+		// 87
+		virtualMethodRef HotelModel/setInfoHotelModel([B)V;
+		// 88
+		virtualMethodRef HotelModel/setLenInfoHotelModel(S)V;
+		// 89
+		staticMethodRef RSA/generateKeyPair()Ljavacard/security/KeyPair;;
+			.descriptor	Ljavacard/security/KeyPair;	2.16;
+
+		// 90
+		virtualMethodRef 2.16.2()Ljavacard/security/PrivateKey;;		// getPrivate()Ljavacard/security/PrivateKey;
+			.descriptor	Ljavacard/security/PrivateKey;	2.2;
+
+		// 91
+		.classRef 2.8;		// javacard/security/RSAPrivateKey
+		// 92
+		staticFieldRef byte[] LeHotel/PIN_DEFAULT;
+		// 93
+		virtualMethodRef RSA/serializePrivateKey(Ljavacard/security/RSAPrivateKey;[BS)S;
+			.descriptor	Ljavacard/security/RSAPrivateKey;	2.8;
+
+		// 94
+		virtualMethodRef RSA/setPrivateKeyCard([B)V;
+		// 95
+		virtualMethodRef RSA/setLenPrivateKeyCard(S)V;
+		// 96
+		virtualMethodRef 2.16.3()Ljavacard/security/PublicKey;;		// getPublic()Ljavacard/security/PublicKey;
+			.descriptor	Ljavacard/security/PublicKey;	2.3;
+
+		// 97
+		.classRef 2.9;		// javacard/security/RSAPublicKey
+		// 98
+		staticMethodRef 3.16.2([BS[BSS)S;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+		// 99
+		staticMethodRef RSA/serializePublicKey(Ljavacard/security/RSAPublicKey;[BS)S;
+			.descriptor	Ljavacard/security/RSAPublicKey;	2.9;
+
+		// 100
+		virtualMethodRef HotelModel/getLenInfoHotelModel()S;
+		// 101
+		virtualMethodRef HotelModel/getInfoHotelModel()[B;
+		// 102
+		virtualMethodRef 3.10.7()S;		// setOutgoing()S
+		// 103
+		virtualMethodRef 3.10.9(S)V;		// setOutgoingLength(S)V
+		// 104
+		virtualMethodRef 3.10.4(SS)V;		// sendBytes(SS)V
+		// 105
+		virtualMethodRef RSA/getPrivateKeyCard()[B;
+		// 106
+		virtualMethodRef RSA/deserializePrivateKey([BSLjavacard/security/RSAPrivateKey;)V;
+			.descriptor	Ljavacard/security/RSAPrivateKey;	2.8;
+
+		// 107
+		virtualMethodRef 2.15.3(Ljavacard/security/Key;B)V;		// init(Ljavacard/security/Key;B)V
+			.descriptor	Ljavacard/security/Key;	2.0;
+
+		// 108
+		virtualMethodRef 2.15.5([BSS[BS)S;		// sign([BSS[BS)S
+		// 109
+		virtualMethodRef 3.10.5([BSS)V;		// sendBytesLong([BSS)V
+		// 110
+		virtualMethodRef 3.10.15()S;		// getIncomingLength()S
+		// 111
+		staticFieldRef short LeHotel/dataLen;
+		// 112
+		staticFieldRef short LeHotel/MAX_SIZE;
+		// 113
+		virtualMethodRef 3.10.16()S;		// getOffsetCdata()S
+		// 114
+		virtualMethodRef 3.10.3(S)S;		// receiveBytes(S)S
+		// 115
+		virtualMethodRef HotelModel/setImgAvatar([B)V;
+		// 116
+		virtualMethodRef HotelModel/setLenImgAvatar(S)V;
+		// 117
+		virtualMethodRef HotelModel/getImgAvatar()[B;
+		// 118
+		staticMethodRef 1.1.0(BZ)Ljavacardx/crypto/Cipher;;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+			.descriptor	Ljavacardx/crypto/Cipher;	1.1;
+
+		// 119
+		staticMethodRef 3.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 120
+		virtualMethodRef 1.1.3(Ljavacard/security/Key;B)V;		// init(Ljavacard/security/Key;B)V
+			.descriptor	Ljavacard/security/Key;	2.0;
+
+		// 121
+		virtualMethodRef 1.1.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 122
+		.classRef 2.16;		// javacard/security/KeyPair
+		// 123
+		staticMethodRef 2.16.0(BS)V;		// javacard/security/KeyPair.<init>(BS)V
+		// 124
+		virtualMethodRef 2.16.1()V;		// genKeyPair()V
+		// 125
+		staticMethodRef 3.16.6([BSS)S;		// javacard/framework/Util.setShort([BSS)S
+		// 126
+		staticMethodRef 3.16.4([BS)S;		// javacard/framework/Util.getShort([BS)S
+	}
+
+	.class public AES 0 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private 1.1 aesCipher 0;		// Ljavacardx/crypto/Cipher;
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			encryptAes([BLjavacard/security/AESKey;)[B;
+			decryptAes([BLjavacard/security/AESKey;)[B;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public encryptAes([BLjavacard/security/AESKey;)[B 1 {
+			.stack 6;
+			.locals 3;
+
+			.descriptor	Ljavacard/security/AESKey;	2.20;
+
+				L0:	bspush 16;
+					aload_1;
+					arraylength;
+					bspush 16;
+					srem;
+					ssub;
+					sstore_3;
+				L1:	aload_1;
+					arraylength;
+					sload_3;
+					sadd;
+					newarray 11;
+					astore 4;
+				L2:	sconst_0;
+					sstore 5;
+				L3:	sload 5;
+					aload_1;
+					arraylength;
+					if_scmpge L5;
+				L4:	aload 4;
+					sload 5;
+					aload_1;
+					sload 5;
+					baload;
+					bastore;
+					sinc 5 1;
+					goto L3;
+				L5:	sconst_0;
+					sstore 5;
+				L6:	sload 5;
+					sload_3;
+					sconst_1;
+					ssub;
+					s2b;
+					if_scmpge L8;
+				L7:	aload 4;
+					aload_1;
+					arraylength;
+					sconst_1;
+					sadd;
+					sconst_m1;
+					bastore;
+					sload 5;
+					sconst_1;
+					sadd;
+					s2b;
+					sstore 5;
+					goto L6;
+				L8:	aload 4;
+					aload 4;
+					arraylength;
+					sconst_1;
+					ssub;
+					sload_3;
+					s2b;
+					bastore;
+					getfield_a_this 0;		// reference com/hotel/AES.aesCipher
+					aload_2;
+					sconst_2;
+					invokevirtual 120;		// init(Ljavacard/security/Key;B)V
+					aload 4;
+					arraylength;
+					newarray 11;
+					astore 5;
+				L9:	getfield_a_this 0;		// reference com/hotel/AES.aesCipher
+					aload 4;
+					sconst_0;
+					aload 4;
+					arraylength;
+					aload 5;
+					sconst_0;
+					invokevirtual 121;		// doFinal([BSS[BS)S
+					pop;
+					aload 5;
+					areturn;
+		}
+
+		.method public decryptAes([BLjavacard/security/AESKey;)[B 2 {
+			.stack 6;
+			.locals 4;
+
+			.descriptor	Ljavacard/security/AESKey;	2.20;
+
+				L0:	getfield_a_this 0;		// reference com/hotel/AES.aesCipher
+					aload_2;
+					sconst_1;
+					invokevirtual 120;		// init(Ljavacard/security/Key;B)V
+					aload_1;
+					arraylength;
+					newarray 11;
+					astore_3;
+				L1:	getfield_a_this 0;		// reference com/hotel/AES.aesCipher
+					aload_1;
+					sconst_0;
+					aload_1;
+					arraylength;
+					aload_3;
+					sconst_0;
+					invokevirtual 121;		// doFinal([BSS[BS)S
+					pop;
+					aload_3;
+					aload_3;
+					arraylength;
+					sconst_1;
+					ssub;
+					baload;
+					sstore 4;
+				L2:	aload_3;
+					arraylength;
+					sload 4;
+					ssub;
+					newarray 11;
+					astore 5;
+				L3:	sconst_0;
+					sstore 6;
+				L4:	sload 6;
+					aload 5;
+					arraylength;
+					if_scmpge L6;
+				L5:	aload 5;
+					sload 6;
+					aload_3;
+					sload 6;
+					baload;
+					bastore;
+					sinc 6 1;
+					goto L4;
+				L6:	aload 5;
+					areturn;
+		}
+
+		.method public <init>()V 0 {
+			.stack 3;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 30;		// java/lang/Object.<init>()V
+					aload_0;
+					bspush 13;
+					sconst_0;
+					invokestatic 118;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					putfield_a 0;		// reference com/hotel/AES.aesCipher
+					return;
+		}
+
+	}
+
+	.class public HotelModel 1 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private byte[] imgAvatar 0;		// [B
+			private byte[] infoHotelModel 1;		// [B
+			private short len_avatar 2;		// S
+			private short len_hotelModel 3;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getImgAvatar()[B;
+			setImgAvatar([B)V;
+			getLenImgAvatar()S;
+			setLenImgAvatar(S)V;
+			getInfoHotelModel()[B;
+			setInfoHotelModel([B)V;
+			getLenInfoHotelModel()S;
+			setLenInfoHotelModel(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 30;		// java/lang/Object.<init>()V
+					aload_0;
+					sspush 32767;
+					newarray 11;
+					putfield_a 1;		// reference com/hotel/HotelModel.imgAvatar
+					aload_0;
+					sspush 255;
+					newarray 11;
+					putfield_a 2;		// reference com/hotel/HotelModel.infoHotelModel
+					return;
+		}
+
+		.method public getImgAvatar()[B 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 1;		// reference com/hotel/HotelModel.imgAvatar
+					areturn;
+		}
+
+		.method public setImgAvatar([B)V 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					aload_1;
+					putfield_a 1;		// reference com/hotel/HotelModel.imgAvatar
+					return;
+		}
+
+		.method public getLenImgAvatar()S 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 3;		// short com/hotel/HotelModel.len_avatar
+					sreturn;
+		}
+
+		.method public setLenImgAvatar(S)V 4 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					putfield_s 3;		// short com/hotel/HotelModel.len_avatar
+					return;
+		}
+
+		.method public getInfoHotelModel()[B 5 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 2;		// reference com/hotel/HotelModel.infoHotelModel
+					areturn;
+		}
+
+		.method public setInfoHotelModel([B)V 6 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					aload_1;
+					putfield_a 2;		// reference com/hotel/HotelModel.infoHotelModel
+					return;
+		}
+
+		.method public getLenInfoHotelModel()S 7 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 4;		// short com/hotel/HotelModel.len_hotelModel
+					sreturn;
+		}
+
+		.method public setLenInfoHotelModel(S)V 8 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					putfield_s 4;		// short com/hotel/HotelModel.len_hotelModel
+					return;
+		}
+
+	}
+
+	.class public LeHotel 2 extends 3.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private byte[] pin 0;		// [B
+			private byte[] cardHotelInfo 1;		// [B
+			private byte[] pinTemp 2;		// [B
+			private 2.8 rsaPriv 3;		// Ljavacard/security/RSAPrivateKey;
+			private 2.9 rsaPub 4;		// Ljavacard/security/RSAPublicKey;
+			private 2.15 rsaSignature 5;		// Ljavacard/security/Signature;
+			private 2.14 random 6;		// Ljavacard/security/RandomData;
+			private AES aesHelper 7;		// Lcom/hotel/AES;
+			private final 2.15 signature 8;		// Ljavacard/security/Signature;
+			private final byte[] signatureBuffer 9;		// [B
+			private 2.8 privateKey 10;		// Ljavacard/security/RSAPrivateKey;
+			private 2.9 publicKey 11;		// Ljavacard/security/RSAPublicKey;
+			private 2.20 aesKey 12;		// Ljavacard/security/AESKey;
+			private 2.11 md5 13;		// Ljavacard/security/MessageDigest;
+			private byte[] avatarBuffer 14;		// [B
+			private byte[] encryptedAESKey 15;		// [B
+			private 2.20 pinDerivedKey 16;		// Ljavacard/security/AESKey;
+			private short cardHotelInfoLength 17;		// S
+			private byte tryRemaining 18;		// B
+			private boolean isValidated 19;		// Z
+			private boolean isRSAKeyGenerated 20;		// Z
+			private short avatarLength 21;		// S
+			private short encryptedAESKeyLength 22;		// S
+			private static final short PIN_LEN = 6;		// S
+			private static final byte PIN_RETRY = 3;		// B
+			private static byte[] privateKeyBytes;		// [B
+			private static short MAX_SIZE = 32767;		// S
+			private static HotelModel hotelModel;		// Lcom/hotel/HotelModel;
+			private static short dataLen;		// S
+			private static byte[] keyData;		// [B
+			private static PIN pinCard;		// Lcom/hotel/PIN;
+			private static RSA rsaHelper;		// Lcom/hotel/RSA;
+			private static boolean checkCreatePINFirst;		// Z
+			private static final short AVATAR_MAX = 4096;		// S
+			private static final byte[] PIN_DEFAULT = {48,48,48,48,48,48};		// [B
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.implementedInterfaceInfoTable { 
+			.interface 4.0 { 		// javacardx/apdu/ExtendedLength
+			}
+
+		}
+
+		.method private <init>()V {
+			.stack 5;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 119;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					sspush 4096;
+					newarray 11;
+					putfield_a 5;		// reference com/hotel/LeHotel.avatarBuffer
+					aload_0;
+					sconst_0;
+					putfield_s 6;		// short com/hotel/LeHotel.avatarLength
+					aload_0;
+					bspush 6;
+					newarray 11;
+					putfield_a 7;		// reference com/hotel/LeHotel.pin
+					new 31;		// com/hotel/RSA
+					dup;
+					invokespecial 34;		// com/hotel/RSA.<init>()V
+					putstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					new 37;		// com/hotel/HotelModel
+					dup;
+					invokespecial 40;		// com/hotel/HotelModel.<init>()V
+					putstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					sconst_0;
+					putstatic_b 44;		// boolean com/hotel/LeHotel.checkCreatePINFirst
+					new 45;		// com/hotel/PIN
+					dup;
+					invokespecial 47;		// com/hotel/PIN.<init>()V
+					putstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					sspush 260;
+					newarray 11;
+					putstatic_a 50;		// reference com/hotel/LeHotel.privateKeyBytes
+					getstatic_a 92;		// reference com/hotel/LeHotel.PIN_DEFAULT
+					sconst_0;
+					getfield_a_this 7;		// reference com/hotel/LeHotel.pin
+					sconst_0;
+					bspush 6;
+					invokestatic 98;		// javacard/framework/Util.arrayCopyNonAtomic([BS[BSS)S
+					pop;
+					aload_0;
+					sspush 256;
+					newarray 11;
+					putfield_a 8;		// reference com/hotel/LeHotel.cardHotelInfo
+					aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 9;		// reference com/hotel/LeHotel.pinTemp
+					aload_0;
+					sconst_0;
+					putfield_s 10;		// short com/hotel/LeHotel.cardHotelInfoLength
+					aload_0;
+					sconst_3;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					aload_0;
+					sconst_0;
+					putfield_b 12;		// boolean com/hotel/LeHotel.isValidated
+					aload_0;
+					sconst_0;
+					putfield_b 13;		// boolean com/hotel/LeHotel.isRSAKeyGenerated
+					aload_0;
+					bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 32;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 33;		// T_CLASSORINTERFACE javacard/security/AESKey
+					putfield_a 14;		// reference com/hotel/LeHotel.aesKey
+					aload_0;
+					bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 32;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 33;		// T_CLASSORINTERFACE javacard/security/AESKey
+					putfield_a 15;		// reference com/hotel/LeHotel.pinDerivedKey
+					aload_0;
+					sconst_2;
+					sconst_0;
+					invokestatic 36;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+					putfield_a 16;		// reference com/hotel/LeHotel.md5
+					aload_0;
+					new 38;		// com/hotel/AES
+					dup;
+					invokespecial 39;		// com/hotel/AES.<init>()V
+					putfield_a 17;		// reference com/hotel/LeHotel.aesHelper
+					aload_0;
+					bspush 10;
+					sconst_0;
+					invokestatic 41;		// javacard/security/Signature.getInstance(BZ)Ljavacard/security/Signature;
+					putfield_a 18;		// reference com/hotel/LeHotel.rsaSignature
+					aload_0;
+					sconst_2;
+					invokestatic 43;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+					putfield_a 19;		// reference com/hotel/LeHotel.random
+					aload_0;
+					bspush 10;
+					sconst_0;
+					invokestatic 41;		// javacard/security/Signature.getInstance(BZ)Ljavacard/security/Signature;
+					putfield_a 20;		// reference com/hotel/LeHotel.signature
+					aload_0;
+					sspush 128;
+					sconst_1;
+					invokestatic 46;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 21;		// reference com/hotel/LeHotel.signatureBuffer
+					bspush 16;
+					newarray 11;
+					putstatic_a 48;		// reference com/hotel/LeHotel.keyData
+					aload_0;
+					bspush 32;
+					newarray 11;
+					putfield_a 22;		// reference com/hotel/LeHotel.encryptedAESKey
+					aload_0;
+					sconst_0;
+					putfield_s 23;		// short com/hotel/LeHotel.encryptedAESKeyLength
+					return;
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 5;
+			.locals 0;
+
+				L0:	new 51;		// com/hotel/LeHotel
+					dup;
+					invokespecial 52;		// com/hotel/LeHotel.<init>()V
+					aload_0;
+					sload_1;
+					sconst_1;
+					sadd;
+					aload_0;
+					sload_1;
+					baload;
+					invokevirtual 53;		// register([BSB)V
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 4;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_0;
+					invokevirtual 54;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_2;
+				L3:	aload_1;
+					invokevirtual 56;		// setIncomingAndReceive()S
+					sstore_3;
+				L4:	aload_2;
+					sconst_1;
+					baload;
+					stableswitch L17 1 19 L5 L6 L7 L8 L17 L9 L11 L10 L12 L13 L17 L17 L17 L17 L17 L17 L14 L15 L16;
+				L5:	aload_0;
+					aload_1;
+					sload_3;
+					invokespecial 57;		// com/hotel/LeHotel.createCardHotelInfo(Ljavacard/framework/APDU;S)V
+					goto L18;
+				L6:	aload_0;
+					aload_1;
+					invokespecial 58;		// com/hotel/LeHotel.getCardHotelInfo(Ljavacard/framework/APDU;)V
+					goto L18;
+				L7:	aload_0;
+					aload_1;
+					sload_3;
+					invokespecial 59;		// com/hotel/LeHotel.verify(Ljavacard/framework/APDU;S)V
+					goto L18;
+				L8:	aload_0;
+					aload_1;
+					sload_3;
+					invokespecial 60;		// com/hotel/LeHotel.updatePINAndReencrypt(Ljavacard/framework/APDU;S)V
+					goto L18;
+				L9:	aload_0;
+					aload_1;
+					sload_3;
+					invokespecial 61;		// com/hotel/LeHotel.createSignature(Ljavacard/framework/APDU;S)V
+					goto L18;
+				L10:	aload_0;
+					aload_1;
+					aload_2;
+					sload_3;
+					invokespecial 62;		// com/hotel/LeHotel.updateAvatar(Ljavacard/framework/APDU;[BS)V
+					goto L18;
+				L11:	aload_0;
+					aload_1;
+					invokespecial 63;		// com/hotel/LeHotel.getAvatar(Ljavacard/framework/APDU;)V
+					goto L18;
+				L12:	aload_0;
+					aload_1;
+					sload_3;
+					invokespecial 64;		// com/hotel/LeHotel.createPIN(Ljavacard/framework/APDU;S)V
+					goto L18;
+				L13:	aload_0;
+					aload_1;
+					invokespecial 65;		// com/hotel/LeHotel.getPublicKey(Ljavacard/framework/APDU;)V
+					goto L18;
+				L14:	aload_0;
+					aload_1;
+					invokespecial 66;		// com/hotel/LeHotel.getTryRemaining(Ljavacard/framework/APDU;)V
+					goto L18;
+				L15:	aload_0;
+					aload_1;
+					invokespecial 67;		// com/hotel/LeHotel.resetTryRemaining(Ljavacard/framework/APDU;)V
+					goto L18;
+				L16:	aload_0;
+					aload_1;
+					sload_3;
+					invokespecial 68;		// com/hotel/LeHotel.resetPINAndReencrypt(Ljavacard/framework/APDU;S)V
+					goto L18;
+				L17:	sspush 27904;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L18:	return;
+		}
+
+		.method private verify(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 3;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_3;
+				L1:	getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					ifgt L3;
+				L2:	aload_0;
+					sconst_0;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					aload_3;
+					sconst_0;
+					sconst_0;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					sspush 27264;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	bspush 6;
+					newarray 11;
+					astore 4;
+				L4:	aload_3;
+					sconst_5;
+					aload 4;
+					sconst_0;
+					sload_2;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					invokevirtual 73;		// getPinCard()[B
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore 5;
+				L5:	aload_3;
+					sconst_5;
+					aload 5;
+					sconst_0;
+					sload_2;
+					invokestatic 75;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifne L8;
+				L6:	aload_0;
+					sconst_3;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					aload_0;
+					sconst_1;
+					putfield_b 12;		// boolean com/hotel/LeHotel.isValidated
+				L7:	return;
+				L8:	goto L10;
+				L9:	astore 4;
+				L10:	aload_0;
+					dup;
+					getfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					sconst_1;
+					ssub;
+					s2b;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					ifge L12;
+				L11:	aload_0;
+					sconst_0;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+				L12:	aload_3;
+					sconst_0;
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					sspush 27264;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+					return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L3 L7 L9 70;
+			}
+		}
+
+		.method private getTryRemaining(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_2;
+				L1:	aload_2;
+					sconst_0;
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private resetTryRemaining(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_2;
+				L1:	aload_0;
+					sconst_3;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					aload_2;
+					sconst_0;
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private resetPINAndReencrypt(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 6;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_3;
+				L1:	sload_2;
+					bspush 6;
+					if_scmpeq L3;
+				L2:	sspush 26368;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	bspush 6;
+					newarray 11;
+					astore 4;
+				L4:	aload_3;
+					sconst_5;
+					aload 4;
+					sconst_0;
+					bspush 6;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					invokestatic 76;		// javacard/framework/JCSystem.beginTransaction()V
+				L5:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 4;
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 5;
+				L6:	getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					aload 5;
+					invokevirtual 78;		// setPinCard([B)V
+					getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					aload 5;
+					arraylength;
+					invokevirtual 79;		// setLenPinCard(S)V
+					bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 32;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 33;		// T_CLASSORINTERFACE javacard/security/AESKey
+					astore 6;
+				L7:	aload_0;
+					aload 4;
+					aload 6;
+					invokespecial 80;		// com/hotel/LeHotel.deriveKeyFromPIN([BLjavacard/security/AESKey;)V
+					bspush 16;
+					newarray 11;
+					astore 7;
+				L8:	getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					aload 7;
+					sconst_0;
+					invokeinterface 3 33 5;		// javacard/security/AESKey
+					pop;
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 7;
+					aload 6;
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 8;
+				L9:	aload 8;
+					sconst_0;
+					getfield_a_this 22;		// reference com/hotel/LeHotel.encryptedAESKey
+					sconst_0;
+					aload 8;
+					arraylength;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_0;
+					aload 8;
+					arraylength;
+					putfield_s 23;		// short com/hotel/LeHotel.encryptedAESKeyLength
+					aload_0;
+					sconst_3;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					invokestatic 81;		// javacard/framework/JCSystem.commitTransaction()V
+				L10:	goto L13;
+				L11:	astore 5;
+				L12:	invokestatic 82;		// javacard/framework/JCSystem.abortTransaction()V
+					sspush 28416;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L5 L10 L11 70;
+			}
+		}
+
+		.method private updatePINAndReencrypt(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 9;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_3;
+				L1:	sload_2;
+					bspush 12;
+					if_scmpeq L3;
+				L2:	sspush 26368;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	bspush 6;
+					newarray 11;
+					astore 4;
+				L4:	bspush 6;
+					newarray 11;
+					astore 5;
+				L5:	aload_3;
+					sconst_5;
+					aload 4;
+					sconst_0;
+					bspush 6;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_3;
+					bspush 11;
+					aload 5;
+					sconst_0;
+					bspush 6;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					ifgt L7;
+				L6:	aload_0;
+					sconst_0;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					aload_3;
+					sconst_0;
+					sconst_0;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					sspush 27264;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					invokevirtual 73;		// getPinCard()[B
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore 6;
+				L8:	aload 4;
+					sconst_0;
+					aload 6;
+					sconst_0;
+					bspush 6;
+					invokestatic 75;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifeq L12;
+				L9:	aload_0;
+					dup;
+					getfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					sconst_1;
+					ssub;
+					s2b;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					ifge L11;
+				L10:	aload_0;
+					sconst_0;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+				L11:	aload_3;
+					sconst_0;
+					getfield_b_this 11;		// byte com/hotel/LeHotel.tryRemaining
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					sspush 27264;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	aload_0;
+					aload 4;
+					invokespecial 83;		// com/hotel/LeHotel.getDecryptedAESKey([B)V
+					invokestatic 76;		// javacard/framework/JCSystem.beginTransaction()V
+				L13:	bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 32;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 33;		// T_CLASSORINTERFACE javacard/security/AESKey
+					astore 7;
+				L14:	aload_0;
+					aload 4;
+					aload 7;
+					invokespecial 80;		// com/hotel/LeHotel.deriveKeyFromPIN([BLjavacard/security/AESKey;)V
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getfield_a_this 22;		// reference com/hotel/LeHotel.encryptedAESKey
+					aload 7;
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore 8;
+				L15:	bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 32;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 33;		// T_CLASSORINTERFACE javacard/security/AESKey
+					astore 9;
+				L16:	aload_0;
+					aload 5;
+					aload 9;
+					invokespecial 80;		// com/hotel/LeHotel.deriveKeyFromPIN([BLjavacard/security/AESKey;)V
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 8;
+					aload 9;
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 10;
+				L17:	aload 10;
+					sconst_0;
+					getfield_a_this 22;		// reference com/hotel/LeHotel.encryptedAESKey
+					sconst_0;
+					aload 10;
+					arraylength;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_0;
+					aload 10;
+					arraylength;
+					putfield_s 23;		// short com/hotel/LeHotel.encryptedAESKeyLength
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					aload 8;
+					sconst_0;
+					invokeinterface 3 33 4;		// javacard/security/AESKey
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 5;
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 11;
+				L18:	getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					aload 11;
+					invokevirtual 78;		// setPinCard([B)V
+					getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					aload 11;
+					arraylength;
+					invokevirtual 79;		// setLenPinCard(S)V
+					aload_0;
+					sconst_3;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					invokestatic 81;		// javacard/framework/JCSystem.commitTransaction()V
+				L19:	goto L22;
+				L20:	astore 7;
+				L21:	invokestatic 82;		// javacard/framework/JCSystem.abortTransaction()V
+					sspush 28416;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L22:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L13 L19 L20 70;
+			}
+		}
+
+		.method private deriveKeyFromPIN([BLjavacard/security/AESKey;)V {
+			.stack 6;
+			.locals 1;
+
+			.descriptor	Ljavacard/security/AESKey;	2.20;
+
+				L0:	bspush 16;
+					newarray 11;
+					astore_3;
+				L1:	getfield_a_this 16;		// reference com/hotel/LeHotel.md5
+					invokevirtual 84;		// reset()V
+					getfield_a_this 16;		// reference com/hotel/LeHotel.md5
+					aload_1;
+					sconst_0;
+					bspush 6;
+					aload_3;
+					sconst_0;
+					invokevirtual 85;		// doFinal([BSS[BS)S
+					pop;
+					aload_2;
+					aload_3;
+					sconst_0;
+					invokeinterface 3 33 4;		// javacard/security/AESKey
+					return;
+		}
+
+		.method private getDecryptedAESKey([B)V {
+			.stack 3;
+			.locals 1;
+
+				L0:	getfield_s_this 23;		// short com/hotel/LeHotel.encryptedAESKeyLength
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_0;
+					aload_1;
+					getfield_a_this 15;		// reference com/hotel/LeHotel.pinDerivedKey
+					invokespecial 80;		// com/hotel/LeHotel.deriveKeyFromPIN([BLjavacard/security/AESKey;)V
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getfield_a_this 22;		// reference com/hotel/LeHotel.encryptedAESKey
+					getfield_a_this 15;		// reference com/hotel/LeHotel.pinDerivedKey
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore_2;
+				L3:	getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					aload_2;
+					sconst_0;
+					invokeinterface 3 33 4;		// javacard/security/AESKey
+					return;
+		}
+
+		.method private createPIN(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 4;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_3;
+				L1:	sload_2;
+					newarray 11;
+					astore 4;
+				L2:	aload_3;
+					sconst_5;
+					aload 4;
+					sconst_0;
+					sload_2;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getstatic_b 44;		// boolean com/hotel/LeHotel.checkCreatePINFirst
+					ifne L6;
+				L3:	sconst_1;
+					putstatic_b 44;		// boolean com/hotel/LeHotel.checkCreatePINFirst
+					bspush 16;
+					newarray 11;
+					astore 5;
+				L4:	getfield_a_this 19;		// reference com/hotel/LeHotel.random
+					aload 5;
+					sconst_0;
+					bspush 16;
+					invokevirtual 86;		// generateData([BSS)V
+					aload_0;
+					aload 4;
+					getfield_a_this 15;		// reference com/hotel/LeHotel.pinDerivedKey
+					invokespecial 80;		// com/hotel/LeHotel.deriveKeyFromPIN([BLjavacard/security/AESKey;)V
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 5;
+					getfield_a_this 15;		// reference com/hotel/LeHotel.pinDerivedKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 6;
+				L5:	aload 6;
+					sconst_0;
+					getfield_a_this 22;		// reference com/hotel/LeHotel.encryptedAESKey
+					sconst_0;
+					aload 6;
+					arraylength;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_0;
+					aload 6;
+					arraylength;
+					putfield_s 23;		// short com/hotel/LeHotel.encryptedAESKeyLength
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					aload 5;
+					sconst_0;
+					invokeinterface 3 33 4;		// javacard/security/AESKey
+				L6:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 4;
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 5;
+				L7:	invokestatic 76;		// javacard/framework/JCSystem.beginTransaction()V
+				L8:	aload_0;
+					sconst_3;
+					putfield_b 11;		// byte com/hotel/LeHotel.tryRemaining
+					getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					aload 5;
+					invokevirtual 78;		// setPinCard([B)V
+					getstatic_a 49;		// reference com/hotel/LeHotel.pinCard
+					aload 5;
+					arraylength;
+					invokevirtual 79;		// setLenPinCard(S)V
+					invokestatic 81;		// javacard/framework/JCSystem.commitTransaction()V
+				L9:	goto L12;
+				L10:	astore 6;
+				L11:	invokestatic 82;		// javacard/framework/JCSystem.abortTransaction()V
+					sspush 28416;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L8 L9 L10 70;
+			}
+		}
+
+		.method private createCardHotelInfo(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 8;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_3;
+				L1:	sload_2;
+					newarray 11;
+					astore 4;
+				L2:	aload_3;
+					sconst_5;
+					aload 4;
+					sconst_0;
+					sload_2;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 4;
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 6;
+				L3:	invokestatic 76;		// javacard/framework/JCSystem.beginTransaction()V
+				L4:	getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					aload 6;
+					invokevirtual 87;		// setInfoHotelModel([B)V
+					getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					aload 6;
+					arraylength;
+					invokevirtual 88;		// setLenInfoHotelModel(S)V
+					invokestatic 81;		// javacard/framework/JCSystem.commitTransaction()V
+				L5:	goto L8;
+				L6:	astore 7;
+				L7:	invokestatic 82;		// javacard/framework/JCSystem.abortTransaction()V
+					sspush 28416;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	getfield_b_this 13;		// boolean com/hotel/LeHotel.isRSAKeyGenerated
+					ifne L19;
+				L9:	invokestatic 76;		// javacard/framework/JCSystem.beginTransaction()V
+					invokestatic 89;		// com/hotel/RSA.generateKeyPair()Ljavacard/security/KeyPair;
+					astore 7;
+				L10:	aload_0;
+					aload 7;
+					invokevirtual 90;		// getPrivate()Ljavacard/security/PrivateKey;
+					checkcast 0 91;		// T_CLASSORINTERFACE javacard/security/RSAPrivateKey
+					putfield_a 24;		// reference com/hotel/LeHotel.privateKey
+					getstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					getfield_a_this 24;		// reference com/hotel/LeHotel.privateKey
+					getstatic_a 50;		// reference com/hotel/LeHotel.privateKeyBytes
+					sconst_0;
+					invokevirtual 93;		// serializePrivateKey(Ljavacard/security/RSAPrivateKey;[BS)S
+					sstore 8;
+				L11:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getstatic_a 50;		// reference com/hotel/LeHotel.privateKeyBytes
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 9;
+				L12:	getstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					aload 9;
+					invokevirtual 94;		// setPrivateKeyCard([B)V
+					getstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					aload 9;
+					arraylength;
+					invokevirtual 95;		// setLenPrivateKeyCard(S)V
+					invokestatic 81;		// javacard/framework/JCSystem.commitTransaction()V
+				L13:	goto L16;
+				L14:	astore 10;
+				L15:	invokestatic 82;		// javacard/framework/JCSystem.abortTransaction()V
+					sspush 28416;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L16:	aload_0;
+					aload 7;
+					invokevirtual 96;		// getPublic()Ljavacard/security/PublicKey;
+					checkcast 0 97;		// T_CLASSORINTERFACE javacard/security/RSAPublicKey
+					putfield_a 25;		// reference com/hotel/LeHotel.publicKey
+					aload_0;
+					sconst_1;
+					putfield_b 13;		// boolean com/hotel/LeHotel.isRSAKeyGenerated
+					getfield_a_this 25;		// reference com/hotel/LeHotel.publicKey
+					aload_3;
+					sconst_0;
+					invokestatic 99;		// com/hotel/RSA.serializePublicKey(Ljavacard/security/RSAPublicKey;[BS)S
+					sstore 5;
+				L17:	aload_1;
+					sconst_0;
+					sload 5;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+				L18:	goto L20;
+				L19:	aload_1;
+					sconst_0;
+					sconst_0;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+				L20:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L4 L5 L6 70;
+				L12 L13 L14 70;
+			}
+		}
+
+		.method private getCardHotelInfo(Ljavacard/framework/APDU;)V {
+			.stack 5;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					invokevirtual 100;		// getLenInfoHotelModel()S
+					ifne L2;
+				L1:	sspush 27267;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_2;
+				L3:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					invokevirtual 101;		// getInfoHotelModel()[B
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore_3;
+				L4:	aload_1;
+					invokevirtual 102;		// setOutgoing()S
+					pop;
+					aload_1;
+					aload_3;
+					arraylength;
+					invokevirtual 103;		// setOutgoingLength(S)V
+					aload_3;
+					sconst_0;
+					aload_2;
+					sconst_0;
+					aload_3;
+					arraylength;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					aload_3;
+					arraylength;
+					invokevirtual 104;		// sendBytes(SS)V
+					return;
+		}
+
+		.method private createSignature(Ljavacard/framework/APDU;S)V {
+			.stack 6;
+			.locals 4;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_3;
+				L1:	sload_2;
+					newarray 11;
+					astore 4;
+				L2:	aload_3;
+					sconst_5;
+					aload 4;
+					sconst_0;
+					sload_2;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					invokevirtual 105;		// getPrivateKeyCard()[B
+					ifnull L4;
+				L3:	getfield_b_this 13;		// boolean com/hotel/LeHotel.isRSAKeyGenerated
+					ifne L5;
+				L4:	sspush 27013;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					getstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					invokevirtual 105;		// getPrivateKeyCard()[B
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore 5;
+				L6:	sconst_5;
+					sspush 1024;
+					sconst_0;
+					invokestatic 32;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 91;		// T_CLASSORINTERFACE javacard/security/RSAPrivateKey
+					astore 6;
+				L7:	getstatic_a 35;		// reference com/hotel/LeHotel.rsaHelper
+					aload 5;
+					sconst_0;
+					aload 6;
+					invokevirtual 106;		// deserializePrivateKey([BSLjavacard/security/RSAPrivateKey;)V
+					getfield_a_this 20;		// reference com/hotel/LeHotel.signature
+					aload 6;
+					sconst_1;
+					invokevirtual 107;		// init(Ljavacard/security/Key;B)V
+					getfield_a_this 20;		// reference com/hotel/LeHotel.signature
+					aload 4;
+					sconst_0;
+					sload_2;
+					getfield_a_this 21;		// reference com/hotel/LeHotel.signatureBuffer
+					sconst_0;
+					invokevirtual 108;		// sign([BSS[BS)S
+					pop;
+					aload_1;
+					invokevirtual 102;		// setOutgoing()S
+					pop;
+					aload_1;
+					getfield_a_this 21;		// reference com/hotel/LeHotel.signatureBuffer
+					arraylength;
+					invokevirtual 103;		// setOutgoingLength(S)V
+					aload_1;
+					getfield_a_this 21;		// reference com/hotel/LeHotel.signatureBuffer
+					sconst_0;
+					getfield_a_this 21;		// reference com/hotel/LeHotel.signatureBuffer
+					arraylength;
+					invokevirtual 109;		// sendBytesLong([BSS)V
+					return;
+		}
+
+		.method private getPublicKey(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	getfield_b_this 13;		// boolean com/hotel/LeHotel.isRSAKeyGenerated
+					ifeq L2;
+				L1:	getfield_a_this 25;		// reference com/hotel/LeHotel.publicKey
+					ifnonnull L3;
+				L2:	sspush 27013;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	aload_1;
+					invokevirtual 55;		// getBuffer()[B
+					astore_2;
+				L4:	getfield_a_this 25;		// reference com/hotel/LeHotel.publicKey
+					aload_2;
+					sconst_0;
+					invokestatic 99;		// com/hotel/RSA.serializePublicKey(Ljavacard/security/RSAPublicKey;[BS)S
+					sstore_3;
+				L5:	aload_1;
+					sconst_0;
+					sload_3;
+					invokevirtual 71;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private updateAvatar(Ljavacard/framework/APDU;[BS)V {
+			.stack 5;
+			.locals 5;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	aload_1;
+					invokevirtual 110;		// getIncomingLength()S
+					putstatic_s 111;		// short com/hotel/LeHotel.dataLen
+					getstatic_s 111;		// short com/hotel/LeHotel.dataLen
+					getstatic_s 112;		// short com/hotel/LeHotel.MAX_SIZE
+					if_scmple L2;
+				L1:	sspush 26368;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 113;		// getOffsetCdata()S
+					sstore 4;
+				L3:	sconst_0;
+					sstore 5;
+				L4:	getstatic_s 111;		// short com/hotel/LeHotel.dataLen
+					newarray 11;
+					astore 6;
+				L5:	sload_3;
+					ifle L7;
+				L6:	aload_2;
+					sload 4;
+					aload 6;
+					sload 5;
+					sload_3;
+					invokestatic 72;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					sload 5;
+					sload_3;
+					sadd;
+					sstore 5;
+					aload_1;
+					sload 4;
+					invokevirtual 114;		// receiveBytes(S)S
+					sstore_3;
+					goto L5;
+				L7:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload 6;
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 77;		// encryptAes([BLjavacard/security/AESKey;)[B
+					astore 7;
+				L8:	invokestatic 76;		// javacard/framework/JCSystem.beginTransaction()V
+				L9:	getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					aload 7;
+					invokevirtual 115;		// setImgAvatar([B)V
+					getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					aload 7;
+					arraylength;
+					invokevirtual 116;		// setLenImgAvatar(S)V
+					invokestatic 81;		// javacard/framework/JCSystem.commitTransaction()V
+				L10:	goto L13;
+				L11:	astore 8;
+				L12:	invokestatic 82;		// javacard/framework/JCSystem.abortTransaction()V
+					sspush 28416;
+					invokestatic 69;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L9 L10 L11 70;
+			}
+		}
+
+		.method private getAvatar(Ljavacard/framework/APDU;)V {
+			.stack 4;
+			.locals 6;
+
+			.descriptor	Ljavacard/framework/APDU;	3.10;
+
+				L0:	getstatic_a 42;		// reference com/hotel/LeHotel.hotelModel
+					invokevirtual 117;		// getImgAvatar()[B
+					astore_2;
+				L1:	getfield_a_this 17;		// reference com/hotel/LeHotel.aesHelper
+					aload_2;
+					getfield_a_this 14;		// reference com/hotel/LeHotel.aesKey
+					invokevirtual 74;		// decryptAes([BLjavacard/security/AESKey;)[B
+					astore_3;
+				L2:	aload_3;
+					arraylength;
+					sstore 4;
+				L3:	aload_1;
+					invokevirtual 102;		// setOutgoing()S
+					sstore 5;
+				L4:	aload_1;
+					sload 4;
+					invokevirtual 103;		// setOutgoingLength(S)V
+					sconst_0;
+					sstore 7;
+				L5:	sload 4;
+					ifle L11;
+				L6:	sload 4;
+					sload 5;
+					if_scmple L8;
+				L7:	sload 5;
+					goto L9;
+				L8:	sload 4;
+				L9:	sstore 6;
+				L10:	aload_1;
+					aload_3;
+					sload 7;
+					sload 6;
+					invokevirtual 109;		// sendBytesLong([BSS)V
+					sload 4;
+					sload 6;
+					ssub;
+					sstore 4;
+					sload 7;
+					sload 6;
+					sadd;
+					sstore 7;
+					goto L5;
+				L11:	return;
+		}
+
+	}
+
+	.class public PIN 3 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private byte[] pinCard 0;		// [B
+			private short len_pinCard 1;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getPinCard()[B;
+			setPinCard([B)V;
+			getLenPinCard()S;
+			setLenPinCard(S)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 30;		// java/lang/Object.<init>()V
+					aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 26;		// reference com/hotel/PIN.pinCard
+					return;
+		}
+
+		.method public getPinCard()[B 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 26;		// reference com/hotel/PIN.pinCard
+					areturn;
+		}
+
+		.method public setPinCard([B)V 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					aload_1;
+					putfield_a 26;		// reference com/hotel/PIN.pinCard
+					return;
+		}
+
+		.method public getLenPinCard()S 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 27;		// short com/hotel/PIN.len_pinCard
+					sreturn;
+		}
+
+		.method public setLenPinCard(S)V 4 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					putfield_s 27;		// short com/hotel/PIN.len_pinCard
+					return;
+		}
+
+	}
+
+	.class public RSA 4 extends 0.0 {		// extends java/lang/Object
+
+		.fields {
+			private byte[] privateKeyCard 0;		// [B
+			private short len_privateKeyCard 1;		// S
+		}
+
+		.publicMethodTable 1 {
+			equals(Ljava/lang/Object;)Z;
+			getPrivateKeyCard()[B;
+			setPrivateKeyCard([B)V;
+			getLenPrivateKeyCard()S;
+			setLenPrivateKeyCard(S)V;
+			serializePrivateKey(Ljavacard/security/RSAPrivateKey;[BS)S;
+			deserializePrivateKey([BSLjavacard/security/RSAPrivateKey;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public <init>()V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					invokespecial 30;		// java/lang/Object.<init>()V
+					aload_0;
+					sspush 128;
+					newarray 11;
+					putfield_a 28;		// reference com/hotel/RSA.privateKeyCard
+					return;
+		}
+
+		.method public getPrivateKeyCard()[B 1 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_a_this 28;		// reference com/hotel/RSA.privateKeyCard
+					areturn;
+		}
+
+		.method public setPrivateKeyCard([B)V 2 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					aload_1;
+					putfield_a 28;		// reference com/hotel/RSA.privateKeyCard
+					return;
+		}
+
+		.method public getLenPrivateKeyCard()S 3 {
+			.stack 1;
+			.locals 0;
+
+				L0:	getfield_s_this 29;		// short com/hotel/RSA.len_privateKeyCard
+					sreturn;
+		}
+
+		.method public setLenPrivateKeyCard(S)V 4 {
+			.stack 2;
+			.locals 0;
+
+				L0:	aload_0;
+					sload_1;
+					putfield_s 29;		// short com/hotel/RSA.len_privateKeyCard
+					return;
+		}
+
+		.method public static generateKeyPair()Ljavacard/security/KeyPair; 1 {
+			.stack 4;
+			.locals 1;
+
+			.descriptor	Ljavacard/security/KeyPair;	2.16;
+
+				L0:	new 122;		// javacard/security/KeyPair
+					dup;
+					sconst_1;
+					sspush 1024;
+					invokespecial 123;		// javacard/security/KeyPair.<init>(BS)V
+					astore_0;
+				L1:	aload_0;
+					invokevirtual 124;		// genKeyPair()V
+					aload_0;
+					areturn;
+		}
+
+		.method public static serializePublicKey(Ljavacard/security/RSAPublicKey;[BS)S 2 {
+			.stack 4;
+			.locals 2;
+
+			.descriptor	Ljavacard/security/RSAPublicKey;	2.9;
+
+				L0:	aload_0;
+					aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					invokeinterface 3 97 4;		// javacard/security/RSAPublicKey
+					sstore_3;
+				L1:	aload_0;
+					aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					sload_3;
+					sadd;
+					sconst_2;
+					sadd;
+					invokeinterface 3 97 5;		// javacard/security/RSAPublicKey
+					sstore 4;
+				L2:	aload_1;
+					sload_2;
+					sload_3;
+					invokestatic 125;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					sload_3;
+					sadd;
+					sload 4;
+					invokestatic 125;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					sconst_4;
+					sload_3;
+					sadd;
+					sload 4;
+					sadd;
+					sreturn;
+		}
+
+		.method public serializePrivateKey(Ljavacard/security/RSAPrivateKey;[BS)S 5 {
+			.stack 4;
+			.locals 3;
+
+			.descriptor	Ljavacard/security/RSAPrivateKey;	2.8;
+
+				L0:	sload_3;
+					sstore 4;
+				L1:	aload_1;
+					aload_2;
+					sload 4;
+					sconst_2;
+					sadd;
+					invokeinterface 3 91 4;		// javacard/security/RSAPrivateKey
+					sstore 5;
+				L2:	aload_2;
+					sload 4;
+					sload 5;
+					invokestatic 125;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					sload 4;
+					sconst_2;
+					sload 5;
+					sadd;
+					sadd;
+					sstore 4;
+					aload_1;
+					aload_2;
+					sload 4;
+					sconst_2;
+					sadd;
+					invokeinterface 3 91 5;		// javacard/security/RSAPrivateKey
+					sstore 6;
+				L3:	aload_2;
+					sload 4;
+					sload 6;
+					invokestatic 125;		// javacard/framework/Util.setShort([BSS)S
+					pop;
+					sload 4;
+					sconst_2;
+					sload 6;
+					sadd;
+					sadd;
+					sstore 4;
+					sload 4;
+					sload_3;
+					ssub;
+					sreturn;
+		}
+
+		.method public deserializePrivateKey([BSLjavacard/security/RSAPrivateKey;)V 6 {
+			.stack 4;
+			.locals 3;
+
+			.descriptor	Ljavacard/security/RSAPrivateKey;	2.8;
+
+				L0:	sload_2;
+					sstore 4;
+				L1:	aload_1;
+					sload 4;
+					invokestatic 126;		// javacard/framework/Util.getShort([BS)S
+					sstore 5;
+				L2:	sinc 4 2;
+					aload_3;
+					aload_1;
+					sload 4;
+					sload 5;
+					invokeinterface 4 91 6;		// javacard/security/RSAPrivateKey
+					sload 4;
+					sload 5;
+					sadd;
+					sstore 4;
+					aload_1;
+					sload 4;
+					invokestatic 126;		// javacard/framework/Util.getShort([BS)S
+					sstore 6;
+				L3:	sinc 4 2;
+					aload_3;
+					aload_1;
+					sload 4;
+					sload 6;
+					invokeinterface 4 91 7;		// javacard/security/RSAPrivateKey
+					sload 4;
+					sload 6;
+					sadd;
+					sstore 4;
+					return;
+		}
+
+	}
+
+}
